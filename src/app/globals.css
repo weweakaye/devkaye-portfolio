@@ -11644,7 +11644,7 @@ html {
 
 /* Shorten only the empty drop above the card; preserve the full strap. */
 .id-swing-group {
-  padding-top: 222px !important;
+  padding-top: 240px !important;
 }
 
 /* Keep the full lanyard hardware aligned with the new card position. */
@@ -11669,7 +11669,7 @@ html {
   }
 
   .id-swing-group {
-    padding-top: 215px !important;
+    padding-top: 250px !important;
   }
 
   .id-lanyard {

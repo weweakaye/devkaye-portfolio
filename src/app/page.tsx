@@ -1282,47 +1282,98 @@ function ProjectScreenshot({
 function ProjectsCarousel() {
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
-  const projects = [
-    {
-      id: "muted",
-      number: "01",
-      name: "MUTED",
-      subtitle: "Gesture-Driven Game Control System",
-      category: "THESIS · COMPUTER VISION",
-      image: "/images/projects/muted.png",
-      description:
-        "A research project exploring gesture-based game control through computer vision and deep learning.",
-      details:
-        "MUTED explores real-time hand gesture recognition to control gameplay using computer vision and deep learning, including CNN and CNN-GRU model approaches.",
-      technologies: ["Python", "OpenCV", "Machine Learning", "CNN", "CNN-GRU"],
-    },
-    {
-      id: "hims",
-      number: "02",
-      name: "HIMS",
-      subtitle: "Hospital Information Management System",
-      category: "SOFTWARE DEVELOPMENT",
-      image: "/images/projects/hims.png",
-      description:
-        "A system project focused on organizing hospital information and digital records.",
-      details:
-        "This project applies software development and database management concepts to hospital information, system features, and digital record organization.",
-      technologies: ["PHP", "Laravel", "MySQL", "Database Design"],
-    },
-    {
-      id: "unity-game",
-      number: "03",
-      name: "3D AI-BASED GAME",
-      subtitle: "Interactive Game Development in Unity",
-      category: "GAME DEVELOPMENT",
-      image: "/images/projects/unity-game.png",
-      description:
-        "A 3D game exploring character controls, AI agents, navigation, and interactive gameplay.",
-      details:
-        "Developed with Unity and C#, this project explores character movement, camera controls, waypoint navigation, player detection, obstacle avoidance, and AI chase behavior.",
-      technologies: ["Unity", "C#", "3D Development", "AI Navigation"],
-    },
-  ];
+  
+const projects = [
+  {
+    id: "muted",
+    number: "01",
+    name: "MUTED",
+    subtitle: "Gesture-Driven Game Control System",
+    category: "THESIS · COMPUTER VISION",
+    image: "/images/projects/muted.png",
+    description:
+      "A research project exploring gesture-based game control through computer vision and deep learning.",
+    details:
+      "MUTED explores real-time hand gesture recognition to control gameplay using computer vision and deep learning, including CNN and CNN-GRU model approaches.",
+    technologies: ["Python", "OpenCV", "Machine Learning", "CNN", "CNN-GRU"],
+    githubUrl: "",
+    liveUrl: "",
+  },
+  
+{
+  id: "smashq",
+  number: "02",
+  name: "SMASHQ",
+  subtitle: "Badminton Queue Management System",
+  category: "DESKTOP APPLICATION",
+  image: "/images/projects/smashq.png",
+  description:
+    "A desktop application designed to organize badminton player queues and court management.",
+  details:
+    "SMASHQ is an offline-capable desktop application built with Electron and Node.js. It provides a digital approach to managing badminton queues and organizing court activities.",
+  technologies: [
+    "Electron",
+    "Node.js",
+    "JavaScript",
+    "Desktop Development"
+  ],
+  githubUrl: "https://github.com/weweakaye/SmashQ",
+  liveUrl: "https://smashq.vercel.app",
+},
+{
+  id: "pixready",
+  number: "03",
+  name: "PIXREADY",
+  subtitle: "Photo Printing Web Application",
+  category: "WEB DEVELOPMENT",
+  image: "/images/projects/pixready.png",
+  description:
+    "A web application that simplifies photo preparation through customizable layouts and print-ready previews.",
+  details:
+    "PixReady is a web-based photo preparation and printing application built with Next.js and React. It features a workspace for arranging photos, selecting print layouts, and preparing printable outputs.",
+  technologies: [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "jsPDF"
+  ],
+  githubUrl: "https://github.com/weweakaye/pix-ready",
+  liveUrl: "https://pix-ready.vercel.app",
+},
+
+  {
+    id: "hims",
+    number: "04",
+    name: "HIMS",
+    subtitle: "Hospital Information Management System",
+    category: "SOFTWARE DEVELOPMENT",
+    image: "/images/projects/hims.png",
+    description:
+      "A system project focused on organizing hospital information and digital records.",
+    details:
+      "This project applies software development and database management concepts to hospital information, system features, and digital record organization.",
+    technologies: ["PHP", "Laravel", "MySQL", "Database Design"],
+    githubUrl: "",
+    liveUrl: "",
+  },
+  {
+    id: "unity-game",
+    number: "05",
+    name: "3D AI-BASED GAME",
+    subtitle: "Interactive Game Development in Unity",
+    category: "GAME DEVELOPMENT",
+    image: "/images/projects/unity-game.png",
+    description:
+      "A 3D game exploring character controls, AI agents, navigation, and interactive gameplay.",
+    details:
+      "Developed with Unity and C#, this project explores character movement, camera controls, waypoint navigation, player detection, obstacle avoidance, and AI chase behavior.",
+    technologies: ["Unity", "C#", "3D Development", "AI Navigation"],
+    githubUrl: "",
+    liveUrl: "",
+  },
+];
+
 
   return (
     <div className="projects-equal-grid">
@@ -1382,16 +1433,43 @@ function ProjectsCarousel() {
                   <span className="muted-label">PROJECT OVERVIEW</span>
                   <p>{project.details}</p>
 
-                  <div className="project-link-list">
-                    <div className="project-link-row">
-                      <span><Code2 size={16} /> GitHub</span>
-                      <span className="project-link-placeholder">Add URL</span>
-                    </div>
-                    <div className="project-link-row">
-                      <span><Globe size={16} /> Live demo</span>
-                      <span className="project-link-placeholder">Add URL</span>
-                    </div>
-                  </div>
+                 
+<div className="project-link-list">
+  <div className="project-link-row">
+    <span><Code2 size={16} /> GitHub</span>
+    {project.githubUrl ? (
+      <a
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View repository <ArrowUpRight size={15} />
+      </a>
+    ) : (
+      <span className="project-link-placeholder">
+        Coming soon
+      </span>
+    )}
+  </div>
+
+  <div className="project-link-row">
+    <span><Globe size={16} /> Live demo</span>
+    {project.liveUrl ? (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visit project <ArrowUpRight size={15} />
+      </a>
+    ) : (
+      <span className="project-link-placeholder">
+        Not available
+      </span>
+    )}
+  </div>
+</div>
+
                 </motion.div>
               )}
             </div>
